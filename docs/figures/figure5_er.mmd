@@ -1,0 +1,59 @@
+erDiagram
+    KNOWLEDGE_BASES {
+        INTEGER id PK
+        STRING kb_name
+        STRING kb_info
+    }
+    KB_FILES {
+        INTEGER id PK
+        STRING kb_name FK
+        STRING file_name
+        STRING file_path
+        INTEGER file_size
+        STRING upload_time
+    }
+    CHAT_HISTORY {
+        INTEGER id PK
+        STRING session_id
+        STRING role
+        STRING content
+        STRING timestamp
+    }
+    LONG_TERM_MEMORY {
+        INTEGER id PK
+        STRING session_id
+        STRING memory
+        STRING timestamp
+    }
+    PARAGRAPHS {
+        INTEGER id PK
+        INTEGER document_id FK
+        STRING text
+        STRING embedding_ref
+    }
+    ENTITIES {
+        INTEGER id PK
+        STRING name
+        STRING type
+        JSON properties
+    }
+    RELATIONS {
+        INTEGER id PK
+        INTEGER subject_entity_id FK
+        INTEGER object_entity_id FK
+        STRING predicate
+        FLOAT confidence
+    }
+    VECTOR_INDEX {
+        INTEGER id PK
+        INTEGER paragraph_id FK
+        STRING vector_ref
+        STRING shard
+    }
+
+    KNOWLEDGE_BASES ||--o{ KB_FILES : "has"
+    KNOWLEDGE_BASES ||--o{ PARAGRAPHS : "contains"
+    PARAGRAPHS ||--o{ VECTOR_INDEX : "indexed_as"
+    ENTITIES ||--o{ RELATIONS : "subject_of"
+    ENTITIES ||--o{ RELATIONS : "object_of"
+    CHAT_HISTORY ||--o{ LONG_TERM_MEMORY : "derived_from"

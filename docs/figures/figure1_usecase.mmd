@@ -1,0 +1,28 @@
+flowchart LR
+  subgraph Actors
+    U[普通用户]
+    KE[知识工程师]
+    Admin[系统管理员]
+    AS[智能体调度器（系统组件）]
+  end
+
+  subgraph UseCases
+    Import(导入数据)
+    BuildKG(构建/更新知识图谱)
+    Index(索引向量/管理索引)
+    Query(问答查询)
+    MultiTurn(多轮对话管理)
+    Monitor(监控与日志)
+  end
+
+  KE --> Import
+  KE --> BuildKG
+  Admin --> Index
+  Admin --> Monitor
+  U --> Query
+  U --> MultiTurn
+  AS --> Query
+  AS --> MultiTurn
+
+  classDef actor fill:#f9f,stroke:#333,stroke-width:1px;
+  class U,KE,Admin actor;

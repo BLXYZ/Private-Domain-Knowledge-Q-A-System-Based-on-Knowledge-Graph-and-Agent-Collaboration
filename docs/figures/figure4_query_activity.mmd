@@ -1,0 +1,25 @@
+flowchart TD
+  User[用户]
+  WebUI[前端 / WebUI]
+  API[/chat/agent_chat 接口]
+  ChatHandler[chat.chat() 处理]
+  LoadHistory[加载短期历史]
+  LoadLongMem[加载长期记忆]
+  AgentExec[AgentExecutor 创建与执行]
+  Callback[CustomAsyncIteratorCallbackHandler]
+  AgentTasks[Agent 调用检索/工具]
+  KBSearch[KnowledgeBaseSearch]
+  GraphSearch[GraphHandler.search_graph]
+  Fusion[融合候选]
+  Generator[LLM 生成]
+  Stream[流式返回]
+
+  User --> WebUI --> API --> ChatHandler --> LoadHistory
+  ChatHandler --> LoadLongMem
+  ChatHandler --> AgentExec --> AgentTasks
+  AgentTasks --> KBSearch
+  AgentTasks --> GraphSearch
+  AgentExec --> Callback --> Stream --> WebUI
+  AgentTasks --> Fusion --> Generator --> Stream
+
+  classDef seq fill:#ffe,stroke:#333;

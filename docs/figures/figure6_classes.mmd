@@ -1,0 +1,64 @@
+classDiagram
+    class GraphHandler {
+        +__init__(kb_name)
+        +_init_embedding()
+        +load_graph()
+        +save_graph()
+        +build_graph_from_chunks(chunks, source_file)
+        +update_node_index()
+        +delete_by_source(source_file)
+        +search_graph(query, depth)
+        +visualize()
+    }
+
+    class CustomEmbeddingModel {
+        +__init__(model, model_name)
+        +embed_documents(texts)
+        +embed_query(text)
+    }
+
+    class data_loader {
+        +get_loader(file_path)
+    }
+
+    class KnowledgeBaseSearch {
+        +run(input_text)
+        +search_one_kb(kb_name, query)
+        +search_all_kb(query)
+        +_get_kb_names()
+    }
+
+    class KnowledgeBases {
+        +id
+        +kb_name
+        +kb_info
+    }
+
+    class KBFiles {
+        +id
+        +kb_name
+        +file_name
+        +file_path
+        +file_size
+        +upload_time
+    }
+
+    class ChatHistory {
+        +id
+        +session_id
+        +role
+        +content
+        +timestamp
+    }
+
+    class LongTermMemory {
+        +id
+        +session_id
+        +memory
+        +timestamp
+    }
+
+    GraphHandler o-- CustomEmbeddingModel : uses
+    KnowledgeBaseSearch ..> GraphHandler : queries
+    KBFiles "1" --> "*" KnowledgeBases : belongs_to
+    ChatHistory -- LongTermMemory : generates

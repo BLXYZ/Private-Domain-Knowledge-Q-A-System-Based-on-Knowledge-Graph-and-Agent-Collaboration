@@ -1,0 +1,41 @@
+flowchart TB
+  subgraph DataLayer
+    Docs[原始文档 / 对话 / 外部知识]
+  end
+
+  subgraph KG_Builder[知识构建层]
+    Pre[预处理]
+    NER[实体识别]
+    Rel[关系抽取]
+    GraphStore[图谱持久化]
+  end
+
+  subgraph Representation[表征层]
+    Embed(Embedding 模型)
+    VecIndex(向量索引 FAISS)
+  end
+
+  subgraph Retrieval[检索层]
+    VectorSearch[向量检索]
+    GraphSearch[图谱检索]
+  end
+
+  subgraph AgentLayer[推理层（智能体）]
+    AgentSched(AgentScheduler)
+    RetrievalAgent(RetrievalAgent)
+    GenAgent(GenerationAgent)
+    Fusion(FusionModule)
+  end
+
+  subgraph App[应用层]
+    API[API / WebUI]
+    UI[前端界面]
+  end
+
+  Docs --> Pre --> NER --> Rel --> GraphStore
+  GraphStore --> Embed --> VecIndex
+  API --> AgentSched --> RetrievalAgent --> VectorSearch
+  AgentSched --> RetrievalAgent --> GraphSearch
+  RetrievalAgent --> Fusion --> GenAgent --> API
+  UI --> API
+  classDef layer fill:#eef,stroke:#333,stroke-width:1px;

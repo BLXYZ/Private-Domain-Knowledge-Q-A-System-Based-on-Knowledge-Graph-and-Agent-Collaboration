@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant U as 用户
+    participant UI as WebUI
+    participant API as /chat/agent_chat
+    participant Chat as chat.chat()
+    participant AgentExec as AgentExecutor
+    participant Agent as Agent (tools)
+    participant KBTool as KnowledgeBaseSearch
+    participant KBAPI as /knowledgebase/search_kb
+    participant KG as GraphHandler
+    U->>UI: 提交问题
+    UI->>API: POST 请求
+    API->>Chat: 调用 chat.chat()
+    Chat->>AgentExec: 创建并执行 AgentExecutor
+    AgentExec->>Agent: 调用工具（检索/代码等）
+    Agent->>KBTool: 触发知识库检索
+    KBTool->>KBAPI: HTTP 请求 /knowledgebase/search_kb
+    KBAPI->>KG: 调用 GraphHandler.search_graph
+    KG-->>KBAPI: 返回图谱子图/证据
+    KBAPI-->>KBTool: 返回候选结果
+    Agent-->>AgentExec: 返回检索证据
+    AgentExec-->>Chat: 生成最终答案并流式输出
+    Chat-->>UI: 将流式响应返回给前端
+    UI-->>U: 展示答案与证据

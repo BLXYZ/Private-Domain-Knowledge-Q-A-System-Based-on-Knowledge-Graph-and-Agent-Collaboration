@@ -1,0 +1,15 @@
+flowchart TD
+  Upload[用户上传文件]
+  Detect[识别文件类型]
+  Parse[解析（PDF/TXT/DOC）]
+  Clean[文本清洗]
+  Chunk[分段/切片]
+  Extract[实体/关系抽取]
+  BuildTrip[生成三元组]
+  UpsertGraph[写入图谱 / 持久化]
+  UpdateIndex[更新向量索引]
+  Done[完成]
+
+  Upload --> Detect --> Parse --> Clean --> Chunk --> Extract --> BuildTrip --> UpsertGraph --> UpdateIndex --> Done
+
+  classDef act fill:#efe,stroke:#333;
